@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Fiktiver Fall. Sauber dokumentiert, aber ausserhalb der Garantiezeit (R1). Genau ein Regelverstoss.",
+  "id": "fall-005",
+  "fahrzeug": { "modell": "Limousine Z500", "fin": "DEMO0000000000005" },
+  "erstzulassung": "2024-03-15",
+  "km_stand": 61200,
+  "reparaturdatum": "2026-11-28",
+  "schadensart": "elektronik",
+  "beschreibung": "Kunde meldet: Navigationsdisplay bleibt nach dem Start schwarz. Befund: keine Kommunikation mit Display-Steuergerät, Versorgung 12,6 V vorhanden. Steuergerät ersetzt und codiert, Funktion geprüft.",
+  "fehlercodes": [{ "code": "U0164", "beschreibung": "Keine Kommunikation mit Display-Steuergerät" }],
+  "fotos": ["display_steuergeraet.jpg"]
+}

@@ -1,0 +1,49 @@
+{
+  "_hinweis": "Fiktive, vereinfachte Prüfregeln nur für das Demo. Keine echten Herstellerrichtlinien.",
+  "garantie_monate": 24,
+  "pflichtfelder": [
+    "fahrzeug.modell",
+    "fahrzeug.fin",
+    "erstzulassung",
+    "km_stand",
+    "reparaturdatum",
+    "schadensart",
+    "beschreibung"
+  ],
+  "min_beschreibung_zeichen": 40,
+  "fehlercode_pflicht_bei": ["elektrisch", "elektronik"],
+  "foto_pflicht_bei": ["karosserie", "mechanisch"],
+  "regeln": [
+    {
+      "id": "R1",
+      "thema": "garantiezeit",
+      "text": "Garantie gilt bis 24 Monate ab Erstzulassung. Massgeblich ist das Reparaturdatum."
+    },
+    {
+      "id": "R2",
+      "thema": "fehlercode",
+      "text": "Bei elektrischen oder elektronischen Schäden ist mindestens ein Fehlercode aus der Diagnose Pflicht. Der Code muss zur beschriebenen Baugruppe passen."
+    },
+    {
+      "id": "R3",
+      "thema": "beschreibung",
+      "text": "Die Beschreibung muss Symptom, festgestellte Ursache und durchgeführte Arbeit enthalten (mindestens 40 Zeichen)."
+    },
+    {
+      "id": "R4",
+      "thema": "fotos",
+      "text": "Bei Karosserie- und mechanischen Schäden ist mindestens ein Foto des beschädigten Teils Pflicht."
+    },
+    {
+      "id": "R5",
+      "thema": "km_stand",
+      "text": "Der Kilometerstand bei Reparatur ist Pflicht und muss plausibel sein (grösser als 0, keine Abnahme gegenüber früheren Angaben)."
+    }
+  ],
+  "fehlercode_baugruppen": {
+    "B1": "Beleuchtung / Karosserieelektrik",
+    "P0": "Motor / Antrieb",
+    "U0": "Kommunikation / Steuergeräte",
+    "C0": "Fahrwerk / Bremsen"
+  }
+}

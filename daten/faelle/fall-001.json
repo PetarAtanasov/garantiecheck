@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Fiktiver Fall. Absichtlich unvollständig: kein km-Stand, kein Fehlercode, Beschreibung zu kurz.",
+  "id": "fall-001",
+  "fahrzeug": { "modell": "Kombi X200", "fin": "DEMO0000000000001" },
+  "erstzulassung": "2025-03-10",
+  "km_stand": null,
+  "reparaturdatum": "2026-11-20",
+  "schadensart": "elektrisch",
+  "beschreibung": "Licht links geht nicht.",
+  "fehlercodes": [],
+  "fotos": []
+}

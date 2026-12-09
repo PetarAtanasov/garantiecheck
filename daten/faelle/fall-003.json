@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Fiktiver Fall. Gegenprobe: vollständig und stimmig. Der Agent soll KEINE Lücken finden.",
+  "id": "fall-003",
+  "fahrzeug": { "modell": "Kombi X200", "fin": "DEMO0000000000003" },
+  "erstzulassung": "2025-08-01",
+  "km_stand": 21400,
+  "reparaturdatum": "2026-11-25",
+  "schadensart": "elektrisch",
+  "beschreibung": "Kunde meldet: Bremslicht links leuchtet nicht. Befund: Lampenträger hat Kontaktfehler, Spannung am Stecker 12,4 V in Ordnung. Lampenträger ersetzt, Fehlerspeicher gelöscht, Funktion geprüft.",
+  "fehlercodes": [{ "code": "B1A21", "beschreibung": "Bremsleuchte links Unterbrechung" }],
+  "fotos": ["lampentraeger_defekt.jpg"]
+}

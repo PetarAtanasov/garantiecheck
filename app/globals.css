@@ -1,0 +1,174 @@
+:root {
+  --hintergrund: #f6f7f9;
+  --karte: #ffffff;
+  --text: #1c2430;
+  --grau: #5f6b7a;
+  --rand: #e2e6ec;
+  --gruen: #1f7a4d;
+  --gruen-hell: #e4f4ec;
+  --orange: #a35a00;
+  --orange-hell: #fdf0e0;
+  --blau: #1f5fbf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.seite {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.kopf h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.untertitel {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+}
+
+.hinweis {
+  margin: 8px 0 0;
+  color: var(--grau);
+  font-size: 0.9rem;
+}
+
+.zusammenfassung {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.zusammenfassung div {
+  background: var(--karte);
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: var(--grau);
+}
+
+.zusammenfassung strong {
+  color: var(--text);
+  font-size: 1.2rem;
+  margin-right: 4px;
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.karte {
+  background: var(--karte);
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.karte-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.karte-kopf h2 {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+}
+
+.fall-id {
+  font-size: 0.8rem;
+  color: var(--grau);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status.bereit {
+  background: var(--gruen-hell);
+  color: var(--gruen);
+}
+
+.status.rueckfrage {
+  background: var(--orange-hell);
+  color: var(--orange);
+}
+
+.daten {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 16px;
+  margin: 14px 0;
+  font-size: 0.92rem;
+}
+
+.daten dt {
+  color: var(--grau);
+}
+
+.daten dd {
+  margin: 0;
+}
+
+.beschreibung {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: var(--hintergrund);
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.befunde {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.befunde li {
+  font-size: 0.92rem;
+}
+
+.regel {
+  display: inline-block;
+  min-width: 2.4em;
+  margin-right: 8px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--orange-hell);
+  color: var(--orange);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.ok {
+  margin: 0;
+  color: var(--gruen);
+  font-weight: 600;
+  font-size: 0.92rem;
+}

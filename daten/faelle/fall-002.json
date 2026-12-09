@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Fiktiver Fall. Widerspruch: Fehlercode gehört zum Motor, Schaden ist aber an der Beleuchtung.",
+  "id": "fall-002",
+  "fahrzeug": { "modell": "Limousine Z500", "fin": "DEMO0000000000002" },
+  "erstzulassung": "2024-06-01",
+  "km_stand": 38500,
+  "reparaturdatum": "2026-10-15",
+  "schadensart": "elektrisch",
+  "beschreibung": "Abblendlicht rechts fällt sporadisch aus. Ursache: Steckverbindung am Scheinwerfer korrodiert. Stecker ersetzt und Funktion geprüft.",
+  "fehlercodes": [{ "code": "P0301", "beschreibung": "Zündaussetzer Zylinder 1" }],
+  "fotos": ["stecker_korrodiert.jpg"]
+}

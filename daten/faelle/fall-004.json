@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Fiktiver Fall. Code findet: Foto fehlt (R4). Nur Claude findet: Ursache ohne Befund und Messwerte (R3 inhaltlich).",
+  "id": "fall-004",
+  "fahrzeug": { "modell": "SUV Q700", "fin": "DEMO0000000000004" },
+  "erstzulassung": "2025-05-20",
+  "km_stand": 33900,
+  "reparaturdatum": "2026-12-02",
+  "schadensart": "mechanisch",
+  "beschreibung": "Kunde meldet Leistungsverlust beim Beschleunigen. Turbolader defekt, Turbolader ersetzt.",
+  "fehlercodes": [{ "code": "P0299", "beschreibung": "Ladedruck zu niedrig" }],
+  "fotos": []
+}

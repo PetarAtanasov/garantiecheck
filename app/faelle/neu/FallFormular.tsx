@@ -4,9 +4,11 @@
 // state: useActionState keeps the last result of the Server Action.
 
 import { useActionState } from "react";
-import { fallPruefen, type PruefZustand } from "./actions.ts";
+// limits.ts only holds plain numbers, so it is safe to use in the browser
+import { MAX_FAELLE } from "../../../src/limits.ts";
+import { formularAbsenden, type PruefZustand } from "./actions.ts";
 
-const START: PruefZustand = { werte: {}, fehler: {}, ergebnis: null };
+const START: PruefZustand = { werte: {}, fehler: {}, ergebnis: null, meldung: null };
 
 function Feld({
   name,
@@ -40,7 +42,7 @@ function Feld({
 }
 
 export function FallFormular() {
-  const [zustand, aktion, laeuft] = useActionState(fallPruefen, START);
+  const [zustand, aktion, laeuft] = useActionState(formularAbsenden, START);
   const w = zustand.werte;
 
   // Shared props for every input: keep the entered value after "Prüfen"
@@ -118,10 +120,32 @@ export function FallFormular() {
         </fieldset>
 
         <div className="formular-fuss">
-          <button type="submit" className="knopf knopf-primaer" disabled={laeuft}>
-            {laeuft ? "Prüfe …" : "Prüfen"}
+          {/* Both buttons submit the same form; name/value tells the server which one */}
+          <button
+            type="submit"
+            name="aktion"
+            value="pruefen"
+            className="knopf knopf-sekundaer"
+            disabled={laeuft}
+          >
+            Prüfen
           </button>
-          <span className="feld-hinweis">Wird noch nicht gespeichert, Datenbank folgt.</span>
+          <button
+            type="submit"
+            name="aktion"
+            value="speichern"
+            className="knopf knopf-primaer"
+            disabled={laeuft}
+          >
+            {laeuft ? "Bitte warten …" : "Speichern"}
+          </button>
+          {zustand.meldung ? (
+            <span className="feld-fehler" role="alert">
+              {zustand.meldung}
+            </span>
+          ) : (
+            <span className="feld-hinweis">Demo: höchstens {MAX_FAELLE} Fälle insgesamt.</span>
+          )}
         </div>
       </form>
 

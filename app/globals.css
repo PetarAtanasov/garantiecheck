@@ -410,6 +410,35 @@ svg {
   background: color-mix(in srgb, var(--akzent) 88%, #000);
 }
 
+.knopf-sekundaer {
+  background: var(--flaeche);
+  color: var(--text);
+  border-color: var(--rand);
+}
+
+.knopf-sekundaer:hover {
+  background: var(--flaeche-2);
+}
+
+/* Success message on the overview after saving */
+.erfolg {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--gruen-hell);
+  color: var(--gruen);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.karte.ist-neu {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+}
+
 .knopf:active {
   transform: translateY(1px);
 }

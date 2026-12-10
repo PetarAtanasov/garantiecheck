@@ -2,7 +2,7 @@
 // Turns database rows into the same `Fall` type that the rule check uses,
 // so regelpruefung.ts does not need to know where the data comes from.
 
-import { asc } from "drizzle-orm";
+import { asc, count } from "drizzle-orm";
 import type { Fall } from "../tools.ts";
 import { getDb } from "./client.ts";
 import { attachments, cases, faultCodes } from "./schema.ts";
@@ -38,4 +38,42 @@ export async function alleFaelleLaden(): Promise<Fall[]> {
       .filter((a) => a.case_id === zeile.id && a.typ === "Foto")
       .map((a) => a.url),
   }));
+}
+
+export async function anzahlFaelle(): Promise<number> {
+  const [{ anzahl }] = await getDb().select({ anzahl: count() }).from(cases);
+  return anzahl;
+}
+
+// Stores a case with its fault codes and photos. Returns the new id.
+export async function fallSpeichern(fall: Fall, status: string): Promise<number> {
+  const db = getDb();
+
+  const [neu] = await db
+    .insert(cases)
+    .values({
+      modell: fall.fahrzeug.modell,
+      fin: fall.fahrzeug.fin,
+      erstzulassung: fall.erstzulassung,
+      km_stand: fall.km_stand,
+      reparaturdatum: fall.reparaturdatum,
+      schadensart: fall.schadensart,
+      beschreibung: fall.beschreibung,
+      status,
+    })
+    .returning({ id: cases.id });
+
+  if (fall.fehlercodes.length > 0) {
+    await db.insert(faultCodes).values(
+      fall.fehlercodes.map((fc) => ({ case_id: neu.id, code: fc.code, beschreibung: fc.beschreibung })),
+    );
+  }
+
+  if (fall.fotos.length > 0) {
+    await db
+      .insert(attachments)
+      .values(fall.fotos.map((datei) => ({ case_id: neu.id, typ: "Foto", url: datei })));
+  }
+
+  return neu.id;
 }

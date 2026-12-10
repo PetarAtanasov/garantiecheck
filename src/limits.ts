@@ -6,3 +6,6 @@ export const MAX_TOOL_CALLS = 8;
 
 /** Maximum number of follow-up question rounds per case. */
 export const MAX_RUECKFRAGE_RUNDEN = 3;
+
+/** The demo is public: at most this many cases can be stored in total. */
+export const MAX_FAELLE = 20;

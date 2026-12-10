@@ -2,7 +2,7 @@
 // Runs on the server, code only, no Claude, so it costs nothing.
 
 import Link from "next/link";
-import { alleFaelleLaden } from "../src/db/faelle.ts";
+import { alleFaelleLaden, fallNummer } from "../src/db/faelle.ts";
 import { regelnPruefen, type Pruefergebnis } from "../src/regelpruefung.ts";
 import { Icon, ICONS } from "./icons.tsx";
 
@@ -49,12 +49,12 @@ function Kennzahl({
   );
 }
 
-function FallKarte({ ergebnis }: { ergebnis: Pruefergebnis }) {
+function FallKarte({ ergebnis, istNeu }: { ergebnis: Pruefergebnis; istNeu: boolean }) {
   const { fall, befunde, status } = ergebnis;
   const bereit = status === "Bereit";
 
   return (
-    <article className={`karte ${bereit ? "ist-bereit" : "ist-rueckfrage"}`}>
+    <article className={`karte ${bereit ? "ist-bereit" : "ist-rueckfrage"} ${istNeu ? "ist-neu" : ""}`}>
       <header className="karte-kopf">
         <div>
           <span className="fall-id">{fall.id}</span>
@@ -125,9 +125,18 @@ function FallKarte({ ergebnis }: { ergebnis: Pruefergebnis }) {
 
 // ---------- Page ----------
 
-export default async function Fallübersicht() {
+export default async function Fallübersicht({
+  searchParams,
+}: {
+  searchParams: Promise<{ neu?: string }>;
+}) {
   const faelle = await alleFaelleLaden();
   const ergebnisse = faelle.map(regelnPruefen);
+
+  // After saving, the form sends us to "/?neu=6": highlight that case
+  const { neu } = await searchParams;
+  const neueFallId = neu && /^\d+$/.test(neu) ? fallNummer(Number(neu)) : null;
+  const neuGefunden = ergebnisse.some((e) => e.fall.id === neueFallId);
   const bereit = ergebnisse.filter((e) => e.status === "Bereit").length;
 
   return (
@@ -155,6 +164,13 @@ export default async function Fallübersicht() {
           />
         </section>
 
+        {neuGefunden && (
+          <p className="erfolg" role="status">
+            <Icon d={ICONS.check} />
+            {neueFallId} wurde gespeichert.
+          </p>
+        )}
+
         <p className="info">
           <Icon d={ICONS.info} className="info-icon" />
           <span>
@@ -165,7 +181,7 @@ export default async function Fallübersicht() {
 
         <section className="raster">
           {ergebnisse.map((e) => (
-            <FallKarte key={e.fall.id} ergebnis={e} />
+            <FallKarte key={e.fall.id} ergebnis={e} istNeu={e.fall.id === neueFallId} />
           ))}
         </section>
       </main>

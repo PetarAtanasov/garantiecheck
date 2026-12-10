@@ -11,7 +11,9 @@
     "tools-testen": "tsx src/tools-testen.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +21,8 @@
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -28,6 +32,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "tsx": "^4.23.15",

@@ -1,9 +1,13 @@
-// Home page: all cases with the result of the fixed rule check.
+// Home page: all cases from the database with the result of the fixed rule check.
 // Runs on the server, code only, no Claude, so it costs nothing.
 
 import Link from "next/link";
-import { alleFaellePruefen, type Pruefergebnis } from "../src/regelpruefung.ts";
+import { alleFaelleLaden } from "../src/db/faelle.ts";
+import { regelnPruefen, type Pruefergebnis } from "../src/regelpruefung.ts";
 import { Icon, ICONS } from "./icons.tsx";
+
+// Render on every request (not once at build time), so new cases show up at once
+export const dynamic = "force-dynamic";
 
 // ---------- Helpers ----------
 
@@ -121,8 +125,9 @@ function FallKarte({ ergebnis }: { ergebnis: Pruefergebnis }) {
 
 // ---------- Page ----------
 
-export default function Fallübersicht() {
-  const ergebnisse = alleFaellePruefen();
+export default async function Fallübersicht() {
+  const faelle = await alleFaelleLaden();
+  const ergebnisse = faelle.map(regelnPruefen);
   const bereit = ergebnisse.filter((e) => e.status === "Bereit").length;
 
   return (

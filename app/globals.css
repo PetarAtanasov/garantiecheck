@@ -640,6 +640,25 @@ svg {
 }
 
 /* ---------- Detail page ---------- */
+.detail-aktionen,
+.loeschen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.knopf-gefahr {
+  --gefahr: light-dark(#c62828, #ff7b7b);
+  background: var(--flaeche);
+  color: var(--gefahr);
+  border-color: var(--gefahr);
+}
+
+.knopf-gefahr:hover {
+  background: color-mix(in srgb, var(--gefahr) 12%, var(--flaeche));
+}
+
 .status.ist-bereit {
   background: var(--gruen-hell);
   color: var(--gruen);

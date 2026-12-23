@@ -3,6 +3,7 @@
 // so regelpruefung.ts does not need to know where the data comes from.
 
 import { asc, count, eq } from "drizzle-orm";
+import { istBeispielfall } from "../limits.ts";
 import type { Fall } from "../tools.ts";
 import { getDb } from "./client.ts";
 import { attachments, cases, faultCodes } from "./schema.ts";
@@ -105,4 +106,17 @@ export async function fallSpeichern(fall: Fall, status: string): Promise<number>
   }
 
   return neu.id;
+}
+
+// Deletes one case. Returns false if it is protected or does not exist.
+// Its fault codes and attachments go with it (onDelete: "cascade" in schema.ts).
+export async function fallLoeschen(id: number): Promise<boolean> {
+  // Checked here and not only in the UI: anyone can call a Server Action directly
+  if (istBeispielfall(id)) return false;
+
+  const geloescht = await getDb()
+    .delete(cases)
+    .where(eq(cases.id, id))
+    .returning({ id: cases.id });
+  return geloescht.length > 0;
 }

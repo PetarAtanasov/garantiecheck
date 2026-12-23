@@ -4,10 +4,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fallLadenNachId } from "../../../src/db/faelle.ts";
+import { istBeispielfall } from "../../../src/limits.ts";
 import { regelnPruefen } from "../../../src/regelpruefung.ts";
 import { BefundListe } from "../../BefundListe.tsx";
 import { datum, kilometer, schadensart } from "../../format.ts";
 import { Icon, ICONS } from "../../icons.tsx";
+import { LoeschenKnopf } from "./LoeschenKnopf.tsx";
 
 export const dynamic = "force-dynamic";
 
@@ -46,10 +48,13 @@ export default async function FallDetail({ params }: Props) {
           <h1>{fall.fahrzeug.modell ?? "Modell fehlt"}</h1>
           <p>Erfasst am {erstelltAm.toLocaleString("de-CH", { dateStyle: "medium", timeStyle: "short" })}</p>
         </div>
-        <span className={`status ${bereit ? "ist-bereit" : "ist-rueckfrage"}`}>
-          <span className="status-punkt" />
-          {status}
-        </span>
+        <div className="detail-aktionen">
+          <span className={`status ${bereit ? "ist-bereit" : "ist-rueckfrage"}`}>
+            <span className="status-punkt" />
+            {status}
+          </span>
+          {!istBeispielfall(id) && <LoeschenKnopf id={id} />}
+        </div>
       </header>
 
       <div className="detail-layout">

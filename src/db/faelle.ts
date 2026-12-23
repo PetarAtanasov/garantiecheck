@@ -2,7 +2,7 @@
 // Turns database rows into the same `Fall` type that the rule check uses,
 // so regelpruefung.ts does not need to know where the data comes from.
 
-import { asc, count } from "drizzle-orm";
+import { asc, count, eq } from "drizzle-orm";
 import type { Fall } from "../tools.ts";
 import { getDb } from "./client.ts";
 import { attachments, cases, faultCodes } from "./schema.ts";
@@ -10,6 +10,32 @@ import { attachments, cases, faultCodes } from "./schema.ts";
 // 1 -> "fall-001", same look as the old JSON file names
 export function fallNummer(id: number): string {
   return `fall-${String(id).padStart(3, "0")}`;
+}
+
+// "fall-006" -> 6 (used for links like /faelle/6)
+export function idAusFallNummer(nummer: string): number {
+  return Number(nummer.replace("fall-", ""));
+}
+
+type FallZeile = typeof cases.$inferSelect;
+type CodeZeile = typeof faultCodes.$inferSelect;
+type AnhangZeile = typeof attachments.$inferSelect;
+
+// Builds one Fall from its database rows
+function zeileZuFall(zeile: FallZeile, codes: CodeZeile[], anhaenge: AnhangZeile[]): Fall {
+  return {
+    id: fallNummer(zeile.id),
+    fahrzeug: { modell: zeile.modell, fin: zeile.fin },
+    erstzulassung: zeile.erstzulassung,
+    km_stand: zeile.km_stand,
+    reparaturdatum: zeile.reparaturdatum,
+    schadensart: zeile.schadensart,
+    beschreibung: zeile.beschreibung,
+    fehlercodes: codes
+      .filter((c) => c.case_id === zeile.id)
+      .map((c) => ({ code: c.code, beschreibung: c.beschreibung })),
+    fotos: anhaenge.filter((a) => a.case_id === zeile.id && a.typ === "Foto").map((a) => a.url),
+  };
 }
 
 export async function alleFaelleLaden(): Promise<Fall[]> {
@@ -23,21 +49,24 @@ export async function alleFaelleLaden(): Promise<Fall[]> {
     db.select().from(attachments).orderBy(asc(attachments.id)),
   ]);
 
-  return fallZeilen.map((zeile) => ({
-    id: fallNummer(zeile.id),
-    fahrzeug: { modell: zeile.modell, fin: zeile.fin },
-    erstzulassung: zeile.erstzulassung,
-    km_stand: zeile.km_stand,
-    reparaturdatum: zeile.reparaturdatum,
-    schadensart: zeile.schadensart,
-    beschreibung: zeile.beschreibung,
-    fehlercodes: codeZeilen
-      .filter((c) => c.case_id === zeile.id)
-      .map((c) => ({ code: c.code, beschreibung: c.beschreibung })),
-    fotos: anhangZeilen
-      .filter((a) => a.case_id === zeile.id && a.typ === "Foto")
-      .map((a) => a.url),
-  }));
+  return fallZeilen.map((zeile) => zeileZuFall(zeile, codeZeilen, anhangZeilen));
+}
+
+// One case with its creation time, or null if the id does not exist
+export async function fallLadenNachId(
+  id: number,
+): Promise<{ fall: Fall; erstelltAm: Date } | null> {
+  const db = getDb();
+
+  const [fallZeilen, codeZeilen, anhangZeilen] = await Promise.all([
+    db.select().from(cases).where(eq(cases.id, id)),
+    db.select().from(faultCodes).where(eq(faultCodes.case_id, id)).orderBy(asc(faultCodes.id)),
+    db.select().from(attachments).where(eq(attachments.case_id, id)).orderBy(asc(attachments.id)),
+  ]);
+
+  const zeile = fallZeilen[0];
+  if (!zeile) return null;
+  return { fall: zeileZuFall(zeile, codeZeilen, anhangZeilen), erstelltAm: zeile.erstellt_am };
 }
 
 export async function anzahlFaelle(): Promise<number> {

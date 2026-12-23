@@ -2,26 +2,14 @@
 // Runs on the server, code only, no Claude, so it costs nothing.
 
 import Link from "next/link";
-import { alleFaelleLaden, fallNummer } from "../src/db/faelle.ts";
+import { alleFaelleLaden, fallNummer, idAusFallNummer } from "../src/db/faelle.ts";
 import { regelnPruefen, type Pruefergebnis } from "../src/regelpruefung.ts";
+import { BefundListe } from "./BefundListe.tsx";
+import { datum, kilometer, schadensart } from "./format.ts";
 import { Icon, ICONS } from "./icons.tsx";
 
 // Render on every request (not once at build time), so new cases show up at once
 export const dynamic = "force-dynamic";
-
-// ---------- Helpers ----------
-
-function datum(wert: string | null): string {
-  if (!wert) return "–";
-  return new Date(wert).toLocaleDateString("de-CH");
-}
-
-const SCHADENSART: Record<string, string> = {
-  elektrisch: "Elektrisch",
-  elektronik: "Elektronik",
-  mechanisch: "Mechanisch",
-  karosserie: "Karosserie",
-};
 
 // ---------- Components ----------
 
@@ -58,7 +46,12 @@ function FallKarte({ ergebnis, istNeu }: { ergebnis: Pruefergebnis; istNeu: bool
       <header className="karte-kopf">
         <div>
           <span className="fall-id">{fall.id}</span>
-          <h2>{fall.fahrzeug.modell ?? "Modell fehlt"}</h2>
+          <h2>
+            {/* The ::after of this link covers the whole card, so the card is clickable */}
+            <Link href={`/faelle/${idAusFallNummer(fall.id)}`} className="karte-link">
+              {fall.fahrzeug.modell ?? "Modell fehlt"}
+            </Link>
+          </h2>
         </div>
         <span className="status">
           <span className="status-punkt" />
@@ -69,11 +62,11 @@ function FallKarte({ ergebnis, istNeu }: { ergebnis: Pruefergebnis; istNeu: bool
       <dl className="daten">
         <div>
           <dt>Schadensart</dt>
-          <dd>{fall.schadensart ? (SCHADENSART[fall.schadensart] ?? fall.schadensart) : "–"}</dd>
+          <dd>{schadensart(fall.schadensart)}</dd>
         </div>
         <div>
           <dt>Kilometerstand</dt>
-          <dd>{fall.km_stand != null ? `${fall.km_stand.toLocaleString("de-CH")} km` : "–"}</dd>
+          <dd>{kilometer(fall.km_stand)}</dd>
         </div>
         <div>
           <dt>Erstzulassung</dt>
@@ -100,24 +93,7 @@ function FallKarte({ ergebnis, istNeu }: { ergebnis: Pruefergebnis; istNeu: bool
       <p className="beschreibung">{fall.beschreibung ?? "Keine Beschreibung"}</p>
 
       <div className="befunde-bereich">
-        {befunde.length > 0 ? (
-          <ul className="befunde">
-            {befunde.map((b, i) => (
-              <li key={i}>
-                <Icon d={ICONS.alert} className="befund-icon" />
-                <span>
-                  <span className="regel">{b.regel}</span>
-                  {b.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="ok">
-            <Icon d={ICONS.check} className="befund-icon" />
-            Keine Regelverstösse gefunden.
-          </p>
-        )}
+        <BefundListe befunde={befunde} />
       </div>
     </article>
   );
